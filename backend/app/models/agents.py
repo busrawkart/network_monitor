@@ -58,6 +58,12 @@ class Agent(db.Model):
 
     agent_version = db.Column(db.String(30))
 
+    api_token_hash = db.Column(
+        db.String(64),
+        unique=True,
+        nullable=True
+    )
+
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,

@@ -1,5 +1,7 @@
-from flask import Blueprint, request
-from app.services.log_service import get_all_logs
+from flask import Blueprint, request, g
+from app import db
+from app.services.log_service import get_all_logs, create_log
+from app.utils.agent_auth import require_agent_auth
 
 logs_bp = Blueprint("logs", __name__, url_prefix="/api/logs")
 
@@ -27,4 +29,62 @@ def list_logs():
         return {
             "status": "error",
             "message": "Unable to retrieve system logs"
+        }, 500
+
+@logs_bp.route("", methods=["POST"])
+@require_agent_auth
+def add_log():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return {
+            "status": "error",
+            "message": "Request body must be a JSON object"
+        }, 400
+
+    required_fields = ["event_id", "event_timestamp"]
+
+    for field in required_fields:
+        if field not in data or data[field] is None:
+            return {
+                "status": "error",
+                "message": f"Missing required field: {field}"
+            }, 400
+
+    try:
+        event_id = int(data["event_id"])
+
+        if event_id < 0:
+            raise ValueError
+
+        if not isinstance(data["event_timestamp"], str):
+            raise ValueError
+
+        if "level" in data and data["level"] is not None:
+            level = int(data["level"])
+
+            if level < 0:
+                raise ValueError
+
+        log = create_log(g.agent.agent_id, data)
+
+        return {
+            "status": "success",
+            "message": "System log created successfully",
+            "system_log_id": log.system_log_id,
+            "agent_id": log.agent_id
+        }, 201
+
+    except (ValueError, TypeError, OverflowError):
+        return {
+            "status": "error",
+            "message": "Invalid event_id, event_timestamp, or level"
+        }, 400
+
+    except Exception:
+        db.session.rollback()
+
+        return {
+            "status": "error",
+            "message": "Unable to save system log"
         }, 500

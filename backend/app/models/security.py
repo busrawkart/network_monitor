@@ -45,6 +45,21 @@ class DetectionRule(db.Model):
         server_default=db.text("CURRENT_TIMESTAMP")
     )
 
+    rule_type = db.relationship(
+        "RuleType",
+        back_populates="rules"
+    )
+
+    severity = db.relationship(
+        "Severity",
+        back_populates="detection_rules"
+    )
+
+    security_events = db.relationship(
+        "SecurityEvent",
+        back_populates="rule"
+    )
+
 class SecurityEvent(db.Model):
     __tablename__ = "security_events"
 
@@ -104,6 +119,36 @@ class SecurityEvent(db.Model):
         server_default=db.text("CURRENT_TIMESTAMP")
     )
 
+    agent = db.relationship(
+        "Agent",
+        back_populates="security_events"
+    )
+
+    system_log = db.relationship(
+        "SystemLog",
+        back_populates="security_events"
+    )
+
+    connection = db.relationship(
+        "NetworkConnection",
+        back_populates="security_events"
+    )
+
+    severity = db.relationship(
+        "Severity",
+        back_populates="security_events"
+    )
+
+    rule = db.relationship(
+        "DetectionRule",
+        back_populates="security_events"
+    )
+
+    status = db.relationship(
+        "SecurityStatus",
+        back_populates="security_events"
+    )
+
 
 class AuditLog(db.Model):
     __tablename__ = "audit_logs"
@@ -136,4 +181,14 @@ class AuditLog(db.Model):
         db.DateTime(timezone=True),
         nullable=False,
         server_default=db.text("CURRENT_TIMESTAMP")
+    )
+
+    user = db.relationship(
+        "User",
+        back_populates="audit_logs"
+    )
+
+    action = db.relationship(
+        "Action",
+        back_populates="audit_logs"
     )

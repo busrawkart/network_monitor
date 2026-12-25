@@ -63,6 +63,21 @@ class SystemLog(db.Model):
         server_default=db.text("CURRENT_TIMESTAMP")
     )
 
+    agent = db.relationship(
+        "Agent",
+        back_populates="system_logs"
+    )
+
+    event_type = db.relationship(
+        "EventType",
+        back_populates="logs"
+    )
+
+    security_events = db.relationship(
+        "SecurityEvent",
+        back_populates="system_log"
+    )
+
 class NetworkInterface(db.Model):
     __tablename__ = "network_interfaces"
 
@@ -101,7 +116,20 @@ class NetworkInterface(db.Model):
         server_default=db.text("CURRENT_TIMESTAMP")
     )
 
+    agent = db.relationship(
+        "Agent",
+        back_populates="network_interfaces"
+    )
 
+    network_status = db.relationship(
+        "NetworkStatus",
+        back_populates="interfaces"
+    )
+
+    connections = db.relationship(
+        "NetworkConnection",
+        back_populates="interface"
+    )
 
 class NetworkConnection(db.Model):
     __tablename__ = "network_connections"
@@ -160,4 +188,29 @@ class NetworkConnection(db.Model):
         db.DateTime(timezone=True),
         nullable=False,
         server_default=db.text("CURRENT_TIMESTAMP")
+    )
+
+    agent = db.relationship(
+        "Agent",
+        back_populates="network_connections"
+    )
+
+    interface = db.relationship(
+        "NetworkInterface",
+        back_populates="connections"
+    )
+
+    protocol = db.relationship(
+        "Protocol",
+        back_populates="connections"
+    )
+
+    connection_status = db.relationship(
+        "ConnectionStatus",
+        back_populates="connections"
+    )
+
+    security_events = db.relationship(
+        "SecurityEvent",
+        back_populates="connection"
     )

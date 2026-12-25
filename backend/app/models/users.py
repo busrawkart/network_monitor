@@ -30,6 +30,21 @@ class User(db.Model):
         server_default=db.text("CURRENT_TIMESTAMP")
     )
 
+    role = db.relationship(
+        "Role",
+        back_populates="users"
+    )
+
+    sessions = db.relationship(
+        "UserSession",
+        back_populates="user"
+    )
+
+    audit_logs = db.relationship(
+        "AuditLog",
+        back_populates="user"
+    )
+
 
 class UserSession(db.Model):
     __tablename__ = "user_sessions"
@@ -66,3 +81,8 @@ class UserSession(db.Model):
 
     ip_address = db.Column(INET)
     user_agent = db.Column(db.Text)
+
+    user = db.relationship(
+        "User",
+        back_populates="sessions"
+    )

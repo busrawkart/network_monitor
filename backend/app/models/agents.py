@@ -20,6 +20,42 @@ class Agent(db.Model):
         db.ForeignKey("architectures.arch_id"),
         nullable=False
     )
+
+    architecture = db.relationship(
+        "Architecture",
+        back_populates="agents"
+    )
+
+    system_logs = db.relationship(
+        "SystemLog",
+        back_populates="agent"
+    )
+
+    network_interfaces = db.relationship(
+        "NetworkInterface",
+        back_populates="agent"
+    )
+
+    network_connections = db.relationship(
+        "NetworkConnection",
+        back_populates="agent"
+    )
+
+    statuses = db.relationship(
+        "AgentStatus",
+        back_populates="agent"
+    )
+
+    configurations = db.relationship(
+        "AgentConfiguration",
+        back_populates="agent"
+    )
+
+    security_events = db.relationship(
+        "SecurityEvent",
+        back_populates="agent"
+    )
+
     agent_version = db.Column(db.String(30))
 
     created_at = db.Column(
@@ -70,6 +106,16 @@ class AgentStatus(db.Model):
         db.DateTime(timezone=True),
         nullable=False,
         server_default=db.text("CURRENT_TIMESTAMP")
+    )
+
+    agent = db.relationship(
+        "Agent",
+        back_populates="statuses"
+    )
+
+    status_type = db.relationship(
+        "AgentStatusType",
+        back_populates="statuses"
     )
 
 
@@ -140,4 +186,9 @@ class AgentConfiguration(db.Model):
         db.DateTime(timezone=True),
         nullable=False,
         server_default=db.text("CURRENT_TIMESTAMP")
+    )
+
+    agent = db.relationship(
+        "Agent",
+        back_populates="configurations"
     )

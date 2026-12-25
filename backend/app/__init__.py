@@ -13,6 +13,9 @@ def create_app():
     db.init_app(app)
 
     from app import models
+    from app.routes import register_routes
+    
+    register_routes(app)
 
     @app.route("/", methods=["GET"])
     def home():

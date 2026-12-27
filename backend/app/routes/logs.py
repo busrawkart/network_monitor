@@ -1,7 +1,8 @@
-from flask import Blueprint, request, g
+from flask import Blueprint, request, g, current_app
 from app import db
 from app.services.log_service import get_all_logs, create_log
 from app.utils.agent_auth import require_agent_auth
+from sqlalchemy.exc import IntegrityError
 
 logs_bp = Blueprint("logs", __name__, url_prefix="/api/logs")
 
@@ -81,9 +82,16 @@ def add_log():
             "message": "Invalid event_id, event_timestamp, or level"
         }, 400
 
+    except IntegrityError:
+        db.session.rollback()
+        return {
+            "status": "duplicate",
+            "message": "This event has already been recorded"
+        }, 409
+
     except Exception:
         db.session.rollback()
-
+        current_app.logger.exception("Failed to save system log")
         return {
             "status": "error",
             "message": "Unable to save system log"

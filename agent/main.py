@@ -78,14 +78,32 @@ def run_once():
 def run_agent():
     logging.info("Network Monitor Agent started")
 
-    try:
-        while True:
+    cycle = 0
+
+    while True:
+        cycle += 1
+        logging.info("Starting collection cycle %s", cycle)
+
+        try:
             run_once()
+
+        except Exception:
+            logging.exception(
+                "Unexpected error during agent execution"
+            )
+
+        logging.info(
+            "Collection cycle %s completed. Waiting %s seconds.",
+            cycle,
+            COLLECTION_INTERVAL
+        )
+
+        try:
             time.sleep(COLLECTION_INTERVAL)
 
-    except KeyboardInterrupt:
-        logging.info("Network Monitor Agent stopped")
-
+        except KeyboardInterrupt:
+            logging.info("Network Monitor Agent stopped")
+            break
 
 if __name__ == "__main__":
     run_agent()

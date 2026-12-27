@@ -4,7 +4,10 @@ import logging
 
 from core.collector import collect_events
 from core.normalizer import normalize_event
-from services.api_client import send_log
+from core.network_collector import collect_connections
+
+from services.api_client import send_log, send_connections
+
 from config import (
     EVENT_CHANNELS,
     MAX_EVENTS_PER_CHANNEL,
@@ -19,6 +22,7 @@ logging.basicConfig(
 
 
 def run_once():
+    # Collect Windows Event Logs
     for channel in EVENT_CHANNELS:
         try:
             events = collect_events(
@@ -52,6 +56,23 @@ def run_once():
                 "Failed to collect events from %s",
                 channel
             )
+
+    # Collect and send network connections
+    try:
+        connections = collect_connections()
+
+        result = send_connections(connections)
+
+        logging.info(
+            "Network connections processed: %s created, %s updated",
+            result.get("created"),
+            result.get("updated")
+        )
+
+    except Exception:
+        logging.exception(
+            "Failed to collect or send network connections"
+        )
 
 
 def run_agent():

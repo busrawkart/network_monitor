@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from app import db
-from app.models import SystemLog
+from app.models import SystemLog, Agent
 
 
 def get_all_logs(limit=100):
@@ -38,6 +38,7 @@ def get_all_logs(limit=100):
     ]
 
 
+
 def create_log(agent_id, data):
     timestamp = datetime.fromisoformat(
         data["event_timestamp"].replace("Z", "+00:00")
@@ -62,7 +63,15 @@ def create_log(agent_id, data):
         level=data.get("level")
     )
 
+    agent = db.session.get(Agent, agent_id)
+
+    if agent is None:
+        raise LookupError("Agent not found")
+
+    agent.last_seen = datetime.now(timezone.utc)
+
     db.session.add(log)
     db.session.commit()
 
     return log
+

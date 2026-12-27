@@ -1,4 +1,4 @@
-from flask import Blueprint, g
+from flask import Blueprint
 from app.services.agent_service import (
     get_all_agents,
     get_agent_by_id
@@ -53,12 +53,3 @@ def create_agent_token(agent_id):
         "token": token
     }, 201
 
-@agents_bp.route("/verify", methods=["GET"])
-@require_agent_auth
-def verify_agent():
-    return {
-        "status": "success",
-        "message": "Agent authentication successful",
-        "agent_id": g.agent.agent_id,
-        "agent_name": g.agent.agent_name
-    }, 200

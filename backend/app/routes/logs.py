@@ -1,6 +1,7 @@
 from flask import Blueprint, request, g, current_app
 from app import db
 from app.services.log_service import get_all_logs, create_log
+from app.services.security_analyzer import analyze_log
 from app.utils.agent_auth import require_agent_auth
 from sqlalchemy.exc import IntegrityError
 
@@ -68,6 +69,14 @@ def add_log():
                 raise ValueError
 
         log = create_log(g.agent.agent_id, data)
+
+        try:
+            analyze_log(log)
+        except Exception:
+            current_app.logger.exception(
+                "Security analysis failed for log ID %s",
+                log.system_log_id
+    )
 
         return {
             "status": "success",

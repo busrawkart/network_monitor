@@ -28,6 +28,10 @@ def list_logs():
         }, 200
 
     except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve system logs"
+        )
+
         return {
             "status": "error",
             "message": "Unable to retrieve system logs"
@@ -72,11 +76,14 @@ def add_log():
 
         try:
             analyze_log(log)
+
         except Exception:
+            db.session.rollback()
+
             current_app.logger.exception(
                 "Security analysis failed for log ID %s",
                 log.system_log_id
-    )
+            )
 
         return {
             "status": "success",

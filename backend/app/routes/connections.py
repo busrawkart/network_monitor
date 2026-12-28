@@ -35,6 +35,10 @@ def list_connections():
         }, 200
 
     except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve network connections"
+        )
+
         return {
             "status": "error",
             "message": "Unable to retrieve network connections"
@@ -91,6 +95,13 @@ def add_connections():
             "status": "error",
             "message": str(error)
         }, 400
+
+    except LookupError:
+        return {
+            "status": "error",
+            "message": "Agent not found or inactive"
+        }, 404
+    
     except Exception:
         current_app.logger.exception(
             "Failed to save network connections"

@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Network Monitor Dashboard">
+    <title>Network Monitor | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Network Monitor</h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="index.html" class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="pages/agents.html" class="nav-link">
+                    Agents
+                </a>
+
+                <a href="pages/logs.html" class="nav-link">
+                    System Logs
+                </a>
+
+                <a href="pages/connections.html" class="nav-link">
+                    Network Connections
+                </a>
+
+                <a href="pages/security-events.html" class="nav-link">
+                    Security Events
+                </a>
+            </nav>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <button
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-expanded="true"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Network monitoring overview</p>
+                    </div>
+                </div>
+
+                <div class="system-status">
+
+                    <div class="health-item">
+                        <span id="api-status-indicator" class="status-indicator"></span>
+                        <span>API:</span>
+                        <strong id="api-status-text">Checking...</strong>
+                    </div>
+
+                    <div class="health-item">
+                        <span id="database-status-indicator" class="status-indicator"></span>
+                        <span>Database:</span>
+                        <strong id="database-status-text">Checking...</strong>
+                    </div>
+
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <h3>Total Agents</h3>
+                        <p class="stat-value" id="total-agents">-</p>
+                        <span id="agent-status-summary">Loading...</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>System Logs</h3>
+                        <p class="stat-value" id="total-logs">-</p>
+                        <span>Collected events</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Security Events</h3>
+                        <p class="stat-value" id="total-security-events">-</p>
+                        <span>Detected events</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>New Alerts</h3>
+                        <p class="stat-value" id="new-alerts">-</p>
+                        <span>Awaiting review</span>
+                    </article>
+
+                </div>
+
+                <section class="content-card">
+                    <div class="section-header">
+                        <h2>Agent Status</h2>
+                    </div>
+
+                    <div id="agent-status">
+                        Loading agent information...
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    <div class="section-header">
+                        <h2>Security Overview</h2>
+                    </div>
+
+                    <div class="security-summary">
+                        <div>
+                            <span>Critical</span>
+                            <strong id="critical-events">-</strong>
+                        </div>
+
+                        <div>
+                            <span>New</span>
+                            <strong id="new-security-events">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Total</span>
+                            <strong id="all-security-events">-</strong>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+            <footer class="footer">
+                Network Monitor &copy; 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/sidebar.js"></script>
+
+</body>
+</html>

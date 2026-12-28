@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Network Monitor Agent Management">
+    <title>Network Monitor | Agents</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Network Monitor</h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="../index.html" class="nav-link">Dashboard</a>
+                <a href="agents.html" class="nav-link active">Agents</a>
+                <a href="logs.html" class="nav-link">System Logs</a>
+                <a href="connections.html" class="nav-link">Network Connections</a>
+                <a href="security-events.html" class="nav-link">Security Events</a>
+            </nav>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <button
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-expanded="true"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Agents</h1>
+                        <p>Manage and monitor connected agents</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <h3>Total Agents</h3>
+                        <p class="stat-value" id="total-agents">-</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Online</h3>
+                        <p class="stat-value" id="online-agents">-</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Offline</h3>
+                        <p class="stat-value" id="offline-agents">-</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Disabled</h3>
+                        <p class="stat-value" id="disabled-agents">-</p>
+                    </article>
+
+                </div>
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <h2>Registered Agents</h2>
+                        <span id="agent-count" class="loading-message">
+                            Loading...
+                        </span>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input
+                            type="text"
+                            id="agent-search"
+                            placeholder="Search by agent name or hostname..."
+                        >
+
+                        <select id="status-filter">
+                            <option value="all">All Statuses</option>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+                            <option value="Disabled">Disabled</option>
+                            <option value="Never Connected">Never Connected</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Agent</th>
+                                    <th>Hostname</th>
+                                    <th>Operating System</th>
+                                    <th>Version</th>
+                                    <th>Status</th>
+                                    <th>Last Seen</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="agents-table-body">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Loading agents...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="agents-error" class="error-message"></p>
+
+                </section>
+
+            </section>
+
+            <footer class="footer">
+                Network Monitor &copy; 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/agents.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/table-scroll.js"></script>
+
+</body>
+</html>

@@ -25,13 +25,11 @@ Network Monitor is a Windows-based application that collects system event logs a
 
 ## Project Structure
 
-```text
 network_monitor/
 ├── agent/
 ├── backend/
 ├── frontend/
 └── README.md
-```
 
 ## Security Detection Rules
 

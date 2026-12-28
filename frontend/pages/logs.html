@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Network Monitor System Logs">
+    <title>Network Monitor | System Logs</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Network Monitor</h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="../index.html" class="nav-link">Dashboard</a>
+                <a href="agents.html" class="nav-link">Agents</a>
+                <a href="logs.html" class="nav-link active">System Logs</a>
+                <a href="connections.html" class="nav-link">Network Connections</a>
+                <a href="security-events.html" class="nav-link">Security Events</a>
+            </nav>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <button
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-expanded="true"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>System Logs</h1>
+                        <p>Monitor collected Windows event logs</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <h2>Event Log Records</h2>
+                        <span id="log-count" class="loading-message">
+                            Loading...
+                        </span>
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <input
+                            type="text"
+                            id="log-search"
+                            placeholder="Search events, accounts or computers..."
+                        >
+
+                        <select id="channel-filter">
+                            <option value="all">All Channels</option>
+                            <option value="Security">Security</option>
+                            <option value="System">System</option>
+                            <option value="Application">Application</option>
+                        </select>
+
+                        <select id="log-limit">
+                            <option value="50">50 Records</option>
+                            <option value="100" selected>100 Records</option>
+                            <option value="250">250 Records</option>
+                            <option value="500">500 Records</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Event ID</th>
+                                    <th>Channel</th>
+                                    <th>Source</th>
+                                    <th>Account</th>
+                                    <th>Computer</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="logs-table-body">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Loading logs...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <p id="logs-error" class="error-message"></p>
+
+                </section>
+
+            </section>
+
+            <footer class="footer">
+                Network Monitor &copy; 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/logs.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/table-scroll.js"></script>
+
+</body>
+</html>
